@@ -41,7 +41,7 @@ repl-rel-static: src/repl.c ./bin
 	$(CC) -static ./src/repl.c -s -O3 -o bin/meval-repl-static -Wall -Wpedantic src/meval.c -Wall -Wpedantic -I./include -lm
 
 gen-docs: docs/libmeval.3.md docs/genManPage.sh docs/genHTMLPage.sh
-	$(shell ./genDocs.sh)
+	./genDocs.sh
 
 install-docs: gen-docs
 	mkdir -p /usr/local/share/man/man3/
