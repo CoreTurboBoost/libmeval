@@ -14,19 +14,19 @@ install: /usr/local/lib/meval/libmeval.so /usr/local/include/meval/meval.h
 	cp ./include/meval/meval.h /usr/local/include/meval/
 	chmod 644 /usr/local/include/meval/meval.h
 
-lib/libmeval.so: src/meval.c include/meval/meval.h
+lib/libmeval.so: ./lib src/meval.c include/meval/meval.h
 	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
 
-shared: lib/libmeval.so
+shared: ./lib ./bin lib/libmeval.so
 	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
 	$(CC) -Wall -Wpedantic -O3 ./src/repl.c -o ./bin/meval-shared -Wl,-rpath="$(LIB_DIR)" -I./include -L./lib -lmeval -lm
 
-shared-install: install
+shared-install: ./bin install
 	$(CC) -Wall -Wpedantic -Os -s ./src/repl.c -o ./bin/meval-shared -lmeval -lm
 	cp ./bin/meval-shared /usr/local/bin/meval
 	chmod 755 /usr/local/bin/meval
 
-shared-local: lib/libmeval.so
+shared-local: ./lib ./bin lib/libmeval.so
 	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
 	$(CC) -Wall -Wpedantic -O3 ./src/repl.c -o ./bin/meval-shared -Wl,-rpath=./lib -I./include -L./lib -lmeval -lm
 
