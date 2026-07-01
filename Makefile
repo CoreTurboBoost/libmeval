@@ -17,8 +17,7 @@ install: /usr/local/lib/meval/libmeval.so /usr/local/include/meval/meval.h
 lib/libmeval.so: ./lib src/meval.c include/meval/meval.h
 	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
 
-shared: ./lib ./bin lib/libmeval.so
-	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
+shared: ./bin lib/libmeval.so
 	$(CC) -Wall -Wpedantic -O3 ./src/repl.c -o ./bin/meval-shared -Wl,-rpath="$(LIB_DIR)" -I./include -L./lib -lmeval -lm
 
 shared-install: ./bin install
@@ -26,8 +25,7 @@ shared-install: ./bin install
 	cp ./bin/meval-shared /usr/local/bin/meval
 	chmod 755 /usr/local/bin/meval
 
-shared-local: ./lib ./bin lib/libmeval.so
-	$(CC) -Wall -Wpedantic -O3 -I./include src/meval.c -o lib/libmeval.so -shared
+shared-local: ./bin lib/libmeval.so
 	$(CC) -Wall -Wpedantic -O3 ./src/repl.c -o ./bin/meval-shared -Wl,-rpath=./lib -I./include -L./lib -lmeval -lm
 
 objs/meval.o: src/meval.c ./objs
