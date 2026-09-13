@@ -16,6 +16,8 @@ An easy-to-use and light-weight mathematical expression evaluator library writte
 
 ### Build instructions
 
+- To Build using cmake SEE `build.md` (Some of the build instructions here may still apply to the CMake builds, especially on Windows)
+
 #### Static library (and REPL)
 
 - `make`
